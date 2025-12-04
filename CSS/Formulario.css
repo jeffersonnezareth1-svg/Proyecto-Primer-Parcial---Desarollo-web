@@ -1,0 +1,218 @@
+
+/* Definición de Variables (Para fácil cambio de tema) */
+:root {
+    --color-principal: #1c3d5a; /* Azul oscuro, usado en Header y Footer */
+    --color-secundario: #295c8c; /* Azul medio, usado en botones y hover */
+    --color-fondo: #f9f9f9;     /* Fondo principal */
+    --color-texto: #222;
+    --fuente-base: Arial, Helvetica, sans-serif;
+}
+
+/* Reset Básico y Modelo de Caja */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* **FUNDAMENTAL** para el layout responsivo */
+}
+
+/* Estilos del Cuerpo */
+body {
+    font-family: var(--fuente-base);
+    line-height: 1.6;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+
+/* ----------------------------------- */
+/* 2. HEADER Y NAVEGACIÓN (Persona 1/5) */
+/* ----------------------------------- */
+
+header {
+    background: var(--color-principal);
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+nav {
+    background: var(--color-principal);
+    padding: 20px 0;
+    margin-bottom: 20px; /* Separación del contenido principal */
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex; /* Horizontal en escritorio */
+    gap: 25px;
+    justify-content: space-evenly;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 550;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+}
+
+nav ul li a:hover {
+    background: var(--color-secundario);
+}
+
+/* ----------------------------------- */
+/* 3. LAYOUT PRINCIPAL Y FOOTER (Persona 2/5) */
+/* ----------------------------------- */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    background: var(--color-principal);
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* ----------------------------------- */
+/* 5. FORMULARIO DE CONTACTO (Persona 4) */
+/* ----------------------------------- */
+
+/* Estilo del contenedor principal del formulario */
+
+
+form fieldset {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border: 2px solid var(--color-secundario);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+form legend {
+    padding: 0 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+section h2{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 580;
+}
+
+/* Campo individual */
+form div {
+    margin-bottom: 15px;
+}
+
+form label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+/* Inputs y textarea */
+input:not([type="submit"]), textarea {
+    width: 90%;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    background-color: #e8e8e8; /* Un fondo sutil para los campos */
+    font-size: 1.2rem;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 5px rgba(41, 92, 140, 0.5);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    
+}
+
+/* Estilos de validación (usados por JavaScript) */
+.error-input {
+    border: 2px solid #ff4d4d !important;
+}
+.success-message {
+    color: #00ff9d;
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Estilo del Botón de Envío (Unificado con el color principal) */
+input[type="submit"] {
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    display: block; /* Para centrarlo */
+    margin: 20px auto 0;
+    width: auto;
+    max-width: 200px;
+    
+}
+
+input[type="submit"]:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-1px);
+}
+
+
+/* --- Formulario.css (Al final del archivo) --- */
+
+@media (max-width: 768px) {
+    .contenedor-formulario {
+        width: 95%; /* Usar casi todo el ancho disponible */
+        padding: 15px;
+    }
+
+    .grupo-control label, 
+    .grupo-control input[type="text"],
+    .grupo-control input[type="email"],
+    .grupo-control input[type="tel"],
+    .grupo-control textarea {
+        display: block; /* Asegura que la etiqueta y el campo ocupen su propia línea */
+        width: 100%;
+        box-sizing: border-box; /* Importante: padding y borde no aumentan el ancho total */
+    }
+
+    .btn-submit {
+        width: 100%;
+        font-size: 1.1rem;
+        padding: 12px;
+    }
+}

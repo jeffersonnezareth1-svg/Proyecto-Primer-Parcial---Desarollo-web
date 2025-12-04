@@ -1,0 +1,162 @@
+
+
+/* Variables de colores */
+:root {
+    --color-principal: #1c3d5a;
+    --color-secundario: #295c8c;
+    --color-fondo: #f9f9f9;
+    --color-texto: #222;
+    --fuente-base: Arial, Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-base);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+
+/*navegacion*/
+header {
+    background: var(--color-principal);
+    color: white;
+    padding: 25px 0;
+    text-align: center
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+
+/* --------------------------------------------------
+   MENÚ DE NAVEGACIÓN
+-------------------------------------------------- */
+
+nav {
+    background-color: var(--color-secundario);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;          /* Diseño horizontal (desktop) */
+    justify-content: center;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--color-principal);
+    border-radius: 5px;
+}
+
+
+/* --------------------------------------------------
+   CONTENIDO PRINCIPAL
+-------------------------------------------------- */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+main h2 {
+    color: var(--color-secundario);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+main p {
+    font-size: 1.1rem;
+    text-align: justify;    /* Lectura agradable */
+    margin-bottom: 15px;
+}
+
+section {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+    img {
+        border-radius: 10px;
+    }
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+/*footer */
+footer {
+    background: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+/* --- Estilo.css (Al final del archivo) --- */
+
+@media (max-width: 768px) {
+    /* 1. Adaptar la Navegación (Header y Nav) */
+    header {
+        flex-direction: column; /* Apila el título y la navegación */
+        align-items: flex-start;
+        padding-bottom: 50px; /* Espacio para el botón de menú */
+    }
+
+    nav ul {
+        /* Esencial para el menú: ocultar por defecto */
+        display: none; 
+        flex-direction: column; /* Poner links uno debajo del otro */
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Mostrar el menú cuando el JS añade la clase 'activo' */
+    nav ul.activo {
+        display: flex; 
+    }
+
+    /* 2. Layout de la Página Principal */
+    section {
+        padding: 10px;
+    }
+    
+    .contenedor-principal {
+        /* Desactiva Grid/Flexbox de columnas y las apila */
+        display: block; 
+    }
+}

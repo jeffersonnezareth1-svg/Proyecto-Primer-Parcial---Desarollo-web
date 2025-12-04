@@ -1,0 +1,291 @@
+/* =========================================
+   ESTILOS DEL APARTADO: contacto.css
+   Versión: Ética en IA (ajustes: bullets y activo navbar)
+   ========================================= */
+
+:root{
+    --color-principal: #1c3d5a;
+    --color-secundario: #295c8c;
+    --color-fondo: #eef1f5;
+    --color-texto: #222;
+    --accent: #0077ff;
+    --card-bg: #ffffff;
+    --soft: #f7f9fb;
+    --fuente-base: "Segoe UI", Arial, sans-serif;
+    --radio: 14px;
+    --max-width: 1100px;
+}
+
+/* ---- Generales ---- */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+    font-family: var(--fuente-base);
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* ---- NAVBAR ---- */
+.navbar {
+    background: var(--color-principal);
+    padding: 14px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* quitar completamente marcadores y pseudo-bullets en navbar */
+.navbar ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+}
+.navbar ul li {
+    margin: 0;
+    padding: 0;
+}
+/* aseguramos que no aparezca ningún ::before en el navbar */
+.navbar ul li::before { content: none; }
+
+/* enlaces navbar */
+.navbar a{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 220ms ease, transform 120ms ease;
+}
+
+/* hover */
+.navbar a:hover,
+.navbar a:focus{
+    background: var(--color-secundario);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+/* SIN resaltado/gradiente para el enlace activo: totalmente transparente/no brillante */
+.navbar a.activo{
+    background: transparent;
+    box-shadow: none;
+    color: #fff; /* mantiene texto blanco */
+    transform: none;
+}
+
+/* ---- Contenedor principal ---- */
+.contenedor{
+    width: 92%;
+    max-width: var(--max-width);
+    margin: 36px auto;
+    background: var(--card-bg);
+    padding: 36px;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(15,30,45,0.06);
+}
+
+/* ---- Encabezados y subtítulos ---- */
+h1{
+    margin: 0 0 8px 0;
+    font-size: 2.1rem;
+    color: var(--color-principal);
+    letter-spacing: -0.5px;
+}
+.subtitulo{
+    margin: 0 0 22px 0;
+    color: #444b56;
+    font-size: 1rem;
+}
+
+/* ---- Secciones ---- */
+section + .divisor,
+hr.divisor{
+    height: 1px;
+    border: none;
+    background: #e1e6eb;
+    margin: 34px 0;
+    border-radius: 6px;
+}
+
+/* títulos secciones */
+.etica h2,
+.principios h2,
+.desafios h2,
+.recomendaciones h2,
+.casos-uso h2,
+.recursos h2 {
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin: 6px 0 14px 0;
+    padding-left: 10px;
+    border-left: 6px solid rgba(11, 48, 150, 0.226);
+}
+
+/* Texto */
+.etica p,
+.principios p,
+.desafios p,
+.recomendaciones p,
+.casos-uso p,
+.recursos p {
+    color: #333;
+    margin-bottom: 14px;
+}
+
+/* ---- Figuras e imágenes ---- */
+figure.imagen-etica{
+    margin: 18px 0 26px 0;
+    text-align: center;
+}
+
+.imagen-etica img{
+    width: 100%;
+    max-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(16,40,70,0.06);
+}
+
+figure figcaption{
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #606b78;
+}
+
+/* ---- Tarjetas ---- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.card {
+    background: var(--soft);
+    padding: 18px;
+    border-radius: 12px;
+    min-height: 110px;
+    box-shadow: 0 4px 14px rgba(12,30,50,0.03);
+}
+
+/* ---- Listas: eliminación de duplicados y bullets controlados ---- */
+/* Quitamos marcadores por defecto para evitar duplicados en todas las listas */
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+
+/* Añadimos bullets SOLO para las secciones de contenido (evita afectar navbar) */
+.principios ul li,
+.recomendaciones ul li,
+.desafios ul li,
+.etica ul li,
+.recursos ul li {
+    margin: 10px 0;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 28px; /* espacio para el bullet */
+}
+
+/* bullet personalizado (solo en contenido) */
+.principios ul li::before,
+.recomendaciones ul li::before,
+.desafios ul li::before,
+.etica ul li::before,
+.recursos ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    font-size: 1.1rem;
+    color: var(--accent);
+    line-height: 1;
+}
+
+/* Casos de uso mantiene un estilo distinto */
+.casos-uso ul {
+    margin: 0;
+    padding-left: 0;
+}
+.casos-uso ul li {
+    margin: 10px 0;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 28px;
+}
+.casos-uso ul li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+/* ---- Recursos ---- */
+.recursos .nota {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #4b5561;
+    background: linear-gradient(180deg, rgba(7,24,41,0.02), rgba(7,24,41,0.00));
+    padding: 12px;
+    border-radius: 10px;
+}
+
+/* ---- Footer ---- */
+.footer{
+    text-align: center;
+    color: #5a6b76;
+    padding: 22px 12px;
+    font-size: 0.95rem;
+    margin: 28px auto 60px auto;
+}
+
+/* ---- Accesibilidad ---- */
+:focus {
+    outline: 3px solid rgba(0,119,255,0.12);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px){
+    .cards { grid-template-columns: 1fr; }
+    .contenedor { padding: 24px; margin: 22px auto; border-radius: 12px; }
+    h1 { font-size: 1.8rem; }
+    .imagen-etica img { max-width: 100%; }
+}
+
+@media (max-width: 420px){
+    .navbar ul { gap: 12px; padding: 0 8px; flex-wrap: wrap; }
+    .contenedor { width: 94%; padding: 18px; }
+    h1 { font-size: 1.4rem; }
+    .etica h2 { font-size: 1.15rem; }
+}
+
+/* --- Etica.css (Al final del archivo) --- */
+
+@media (max-width: 768px) {
+    /* Si tienes una barra lateral (aside) en el layout */
+    main {
+        flex-direction: column; /* Apila el contenido principal y la barra lateral */
+    }
+
+    aside {
+        width: 100%;
+        order: -1; /* Mover la barra lateral antes del contenido principal */
+        margin-bottom: 20px;
+    }
+    
+    /* Si tienes listas o tablas, asegurar que se vean bien */
+    table, ul {
+        width: 100%;
+        display: block; /* Ayuda a las tablas a ser más manejables */
+    }
+}
